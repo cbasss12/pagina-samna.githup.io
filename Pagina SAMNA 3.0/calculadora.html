@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Crédito - SAMNA</title>
+    
+    <!-- Google Fonts: Montserrat para títulos y Lato para texto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome para iconos modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Scripts para PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.30/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        /* --- ESTILOS GENERALES Y PALETA DE COLORES --- */
+        :root {
+            --color-fondo: #f8f9fa;
+            --color-tarjetas: #ffffff;
+            --color-texto: #343a40;
+            --color-acento: #C00000;
+            --color-titulos: #212529;
+            --fuente-titulos: 'Montserrat', sans-serif;
+            --fuente-texto: 'Lato', sans-serif;
+        }
+
+        /* --- Reseteo y Estilos Base --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-texto);
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--fuente-titulos);
+            color: var(--color-titulos);
+            font-weight: 700;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- HEADER Y NAVEGACIÓN --- */
+        .main-header {
+            background-color: var(--color-tarjetas);
+            padding: 15px 0;
+            border-bottom: 1px solid #e9ecef;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--fuente-titulos);
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--color-acento);
+            text-decoration: none;
+        }
+
+        .main-nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--color-acento);
+        }
+        
+        /* --- SECCIÓN CALCULADORA --- */
+        .calculator-section {
+            background-color: var(--color-tarjetas);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.8rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--color-acento);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .calculator-form {
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+            background: var(--color-fondo);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .calculator-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .calculator-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-family: var(--fuente-texto);
+            font-size: 1rem;
+        }
+        
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            background-color: var(--color-acento);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-family: var(--fuente-titulos);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #A00000;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        /* --- SECCIÓN DE RESULTADOS --- */
+        #resultado {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            padding: 20px;
+            background: var(--color-tarjetas);
+            border-radius: 12px;
+        }
+        
+        #resultado p {
+            margin: 10px 0;
+        }
+
+        #tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        #tabla th, #tabla td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #tabla th {
+            background-color: var(--color-titulos);
+            color: white;
+            font-family: var(--fuente-titulos);
+        }
+
+        #tabla tr:nth-child(even) {
+            background-color: var(--color-tarjetas);
+        }
+        #tabla tr:nth-child(odd) {
+            background-color: #fdfdfd;
+        }
+
+        #tabla tr:hover {
+            background-color: #e9ecef;
+        }
+
+
+        /* --- FOOTER --- */
+        .main-footer {
+            background-color: var(--color-acento);
+            color: #f1f1f1;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .main-footer h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            margin: 30px 0;
+        }
+
+        .social-icons a {
+            color: white;
+            margin: 0 12px;
+            font-size: 1.6rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+        
+        .social-icons a:hover {
+            color: #ddd;
+            transform: scale(1.1);
+        }
+        
+        .main-footer .copyright {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <!-- El logo ahora apunta a index.html -->
+            <a href="index.html" class="logo">SAMNA</a>
+            <nav class="main-nav">
+                <!-- VINCULOS ACTUALIZADOS -->
+                <a href="index.html#services">Servicios</a>
+                <a href="index.html#alliances">Alianzas</a>
+                <a href="index.html#booklet">Guía</a>
+                <a href="#" class="active">Simulador</a>
+                <a href="index.html#about">Nosotros</a>
+                <a href="index.html#contact">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="calculator-section">
+            <div class="container">
+                <h2 class="section-title">Simulador de Crédito Hipotecario</h2>
+                <form class="calculator-form" onsubmit="simularCredito(); return false;">
+                    <label for="monto">Monto del crédito (COP):</label>
+                    <input type="text" id="monto" required oninput="formatearEntrada(this)" />
+              
+                    <label for="interes">Tasa de interés anual (%):</label>
+                    <input type="number" id="interes" step="0.01" required />
+              
+                    <label for="plazo">Plazo (años):</label>
+                    <input type="number" id="plazo" required />
+              
+                    <label for="abono">Abono extra mensual al capital (Opcional):</label>
+                    <input type="text" id="abono" value="0" oninput="formatearEntrada(this)" />
+              
+                    <div class="form-buttons">
+                        <button type="submit" class="btn">Calcular</button>
+                        <button type="button" onclick="descargarPDF()" class="btn btn-secondary">Descargar en PDF</button>
+                    </div>
+                </form>
+
+                <div id="exportar">
+                    <div id="resultado"></div>
+                    <table id="tabla">
+                      <thead></thead>
+                      <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="main-footer">
+        <div class="container">
+            <h3>¿Listo para Empezar?</h3>
+            <p>Ponte en contacto con nuestro equipo de asesores expertos. Nos encargaremos de toda la gestión para que obtengas tu crédito sin complicaciones.</p>
+            <p><strong>Email:</strong> contacto@samna.com | <strong>Teléfono:</strong> +12 345 67890</p>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p class="copyright">&copy; 2024 SAMNA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Lógica JS -->
+    <script>
+        let tablaDatos = [];
+    
+        function formatearCOP(valor) {
+            return `$${Math.round(valor).toLocaleString("es-CO")}`;
+        }
+    
+        function limpiarFormato(valor) {
+            return parseFloat(valor.replace(/[$.]/g, '').replace(',', '.')) || 0;
+        }
+    
+        function formatearEntrada(input) {
+            let valor = input.value.replace(/[^\d]/g, "");
+            if (valor) {
+                input.value = new Intl.NumberFormat("es-CO").format(valor);
+            } else {
+                input.value = "";
+            }
+        }
+    
+        function simularCredito() {
+            const monto = limpiarFormato(document.getElementById("monto").value);
+            const tasaAnual = parseFloat(document.getElementById("interes").value);
+            const plazo = parseInt(document.getElementById("plazo").value);
+            const abonoExtra = limpiarFormato(document.getElementById("abono").value);
+    
+            if (isNaN(monto) || isNaN(tasaAnual) || isNaN(plazo) || monto <= 0 || tasaAnual <= 0 || plazo <= 0) {
+                document.getElementById("resultado").innerHTML = "<p>Por favor, ingresa valores válidos.</p>";
+                document.querySelector("#tabla tbody").innerHTML = "";
+                return;
+            }
+
+            const tasaMensual = tasaAnual / 100 / 12;
+            const totalPagos = plazo * 12;
+    
+            let saldo = monto;
+            let cuotaBase = (monto * tasaMensual) / (1 - Math.pow(1 + tasaMensual, -totalPagos));
+            let totalInteres = 0;
+            let totalPagado = 0;
+    
+            let tablaHeadHTML = "<tr><th>Mes</th><th>Cuota</th><th>Interés</th><th>Abono Capital</th><th>Saldo</th></tr>";
+            let tablaBodyHTML = "";
+            tablaDatos = [["Mes", "Cuota", "Interés", "Abono Capital", "Saldo"]];
+    
+            tablaBodyHTML += `<tr>
+                <td>0</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>${formatearCOP(saldo)}</td>
+            </tr>`;
+            tablaDatos.push(["0", "-", "-", "-", formatearCOP(saldo)]);
+    
+            let mes = 1;
+            while (saldo > 0.01) {
+                let interesMes = saldo * tasaMensual;
+                let abonoCapitalBase = cuotaBase - interesMes;
+                let abonoCapitalTotal = abonoCapitalBase + abonoExtra;
+        
+                if (abonoCapitalTotal > saldo) {
+                    abonoCapitalTotal = saldo;
+                }
+        
+                let cuotaReal = interesMes + abonoCapitalTotal;
+                saldo -= abonoCapitalTotal;
+        
+                totalInteres += interesMes;
+                totalPagado += cuotaReal;
+        
+                tablaBodyHTML += `<tr>
+                    <td>${mes}</td>
+                    <td>${formatearCOP(cuotaReal)}</td>
+                    <td>${formatearCOP(interesMes)}</td>
+                    <td>${formatearCOP(abonoCapitalTotal)}</td>
+                    <td>${formatearCOP(Math.max(saldo, 0))}</td>
+                </tr>`;
+                tablaDatos.push([
+                    mes.toString(),
+                    formatearCOP(cuotaReal),
+                    formatearCOP(interesMes),
+                    formatearCOP(abonoCapitalTotal),
+                    formatearCOP(Math.max(saldo, 0))
+                ]);
+        
+                mes++;
+                if (mes > totalPagos * 2 && abonoExtra === 0) break; // Safety break
+            }
+    
+            document.getElementById("resultado").innerHTML = `
+                <p><strong>Cuota mensual base (sin abono extra):</strong> ${formatearCOP(cuotaBase)}</p>
+                <p><strong>Total pagado:</strong> ${formatearCOP(totalPagado)}</p>
+                <p><strong>Total intereses:</strong> ${formatearCOP(totalInteres)}</p>
+                <p><strong>Tiempo para pagar (meses):</strong> ${mes - 1}</p>
+            `;
+    
+            document.querySelector("#tabla thead").innerHTML = tablaHeadHTML;
+            document.querySelector("#tabla tbody").innerHTML = tablaBodyHTML;
+        }
+    
+        async function descargarPDF() {
+            if (tablaDatos.length <= 1) {
+                alert("Primero debes calcular un crédito para poder descargar el PDF.");
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+    
+            doc.setFontSize(18);
+            doc.text("Simulador de Crédito Hipotecario - SAMNA", 14, 20);
+    
+            let y = 30;
+            const resultado = document.getElementById("resultado").innerText.split("\n");
+            doc.setFontSize(12);
+            resultado.forEach(linea => {
+                if (linea.trim() !== "") {
+                    doc.text(linea, 14, y);
+                    y += 7;
+                }
+            });
+    
+            doc.autoTable({
+                startY: y + 5,
+                head: [tablaDatos[0]],
+                body: tablaDatos.slice(1),
+                styles: { halign: 'center', textColor: [0, 0, 0], fontSize: 8 },
+                headStyles: { fillColor: [192, 0, 0] },
+                margin: { left: 14, right: 14 }
+            });
+    
+            doc.save('Simulacion_Credito_SAMNA.pdf');
+        }
+    </script>
+</body>
+</html>

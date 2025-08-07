@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMNA - Asesoría en Créditos Hipotecarios</title>
+    
+    <!-- Google Fonts: Montserrat para títulos y Lato para texto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome para iconos modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- ESTILOS GENERALES Y PALETA DE COLORES --- */
+        :root {
+            --color-fondo: #f8f9fa; /* Gris claro de fondo */
+            --color-tarjetas: #ffffff; /* Blanco para tarjetas */
+            --color-texto: #343a40; /* Gris oscuro para texto */
+            --color-acento: #C00000; /* Rojo principal */
+            --color-titulos: #212529; /* Un poco más oscuro para títulos */
+            
+            --fuente-titulos: 'Montserrat', sans-serif;
+            --fuente-texto: 'Lato', sans-serif;
+        }
+
+        /* --- Reseteo y Estilos Base --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-texto);
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--fuente-titulos);
+            color: var(--color-titulos);
+            font-weight: 700;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- HEADER Y NAVEGACIÓN --- */
+        .main-header {
+            background-color: var(--color-tarjetas);
+            padding: 15px 0;
+            border-bottom: 1px solid #e9ecef;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--fuente-titulos);
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--color-acento);
+            text-decoration: none;
+        }
+
+        .main-nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--color-acento);
+        }
+        
+        /* --- SECCIÓN HERO (IMAGEN PRINCIPAL) --- */
+        .hero {
+            background-image: url('https://images.pexels.com/photos/5849573/pexels-photo-5849573.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            margin: 0 auto 30px auto;
+        }
+
+        .btn-cta {
+            background-color: var(--color-acento);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-family: var(--fuente-titulos);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-cta:hover {
+            background-color: #A00000; /* Rojo más oscuro para hover */
+            transform: translateY(-3px);
+        }
+
+        /* --- SECCIÓN DE SERVICIOS --- */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.8rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--color-acento);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--color-tarjetas);
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card .icon {
+            font-size: 3.5rem;
+            color: var(--color-acento);
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* --- SECCIÓN ALIANZAS --- */
+        .alliances {
+            background-color: var(--color-tarjetas);
+        }
+
+        .alliance-card {
+            border: 1px solid #ddd;
+            padding: 30px;
+            border-radius: 12px;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .alliance-card h3 {
+            color: var(--color-acento);
+        }
+        
+        .alliance-card .rate {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-titulos);
+            margin: 10px 0;
+        }
+        
+        /* --- NUEVA SECCIÓN: GUÍA FINANCIERA --- */
+        #booklet {
+            background-color: var(--color-fondo);
+        }
+        
+        .canva-embed-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-top: 56.25%; /* Proporción 16:9 para el video */
+            padding-bottom: 0;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            margin-top: 1.6em;
+            margin-bottom: 0.9em;
+            overflow: hidden;
+            border-radius: 12px;
+            will-change: transform;
+        }
+
+        .canva-embed-container iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+
+        /* --- SECCIÓN SOBRE NOSOTROS --- */
+        #about {
+            background-color: var(--color-tarjetas);
+        }
+
+        .about-us .container {
+            display: flex;
+            flex-wrap: wrap; 
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-us-content, .about-us-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-us-content .section-title {
+            text-align: left;
+        }
+
+        .about-us-content .section-title::after {
+            margin-left: 0;
+        }
+        
+        .about-us-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* --- FOOTER --- */
+        .main-footer {
+            background-color: var(--color-acento); /* CAMBIADO */
+            color: #f1f1f1; /* CAMBIADO */
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .main-footer h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            margin: 30px 0;
+        }
+
+        .social-icons a {
+            color: white; /* CAMBIADO */
+            margin: 0 12px;
+            font-size: 1.6rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+        
+        .social-icons a:hover {
+            color: #ddd; /* CAMBIADO */
+            transform: scale(1.1);
+        }
+        
+        .main-footer .copyright {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #f1f1f1; /* CAMBIADO */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">SAMNA</a>
+            <nav class="main-nav">
+                <a href="#services">Servicios</a>
+                <a href="#alliances">Alianzas</a>
+                <a href="#booklet">Guía</a>
+                <a href="calculadora.html">Simulador</a> <!-- VINCULO AÑADIDO -->
+                <a href="#about">Nosotros</a>
+                <a href="#contact">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Tu Aliado para Conseguir tu Crédito Hipotecario</h1>
+                <p>Te brindamos asesoría experta y gestionamos todo el trámite de tu crédito para que cumplas el sueño de tener casa propia, con beneficios únicos en el mercado.</p>
+                <a href="#contact" class="btn-cta">Inicia tu Asesoría</a>
+            </div>
+        </section>
+
+        <!-- NUEVA SECCIÓN DE LLAMADO A LA ACCIÓN PARA EL SIMULADOR -->
+        <section id="simulator-cta" style="padding: 60px 0; background-color: var(--color-tarjetas);">
+            <div class="container" style="text-align: center;">
+                <h2 style="font-size: 2.2rem; margin-bottom: 20px;">Calcula tu Crédito Ahora</h2>
+                <p style="max-width: 600px; margin: 0 auto 30px auto; font-size: 1.1rem;">Usa nuestro simulador interactivo para proyectar tus cuotas, entender los intereses y planificar tus pagos. ¡Toma el control de tu futuro financiero!</p>
+                <a href="calculadora.html" class="btn-cta">Ir al Simulador</a>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">Nuestros Servicios</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                        <h3>Asesoría Personalizada</h3>
+                        <p>Analizamos tu perfil y te guiamos para encontrar el crédito hipotecario que mejor se adapte a tus necesidades y capacidad de pago.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3>Gestión y Trámite</h3>
+                        <p>Nos encargamos de todo el proceso con el banco, como un outsourcing. Ahorra tiempo y evita complicaciones en el papeleo.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="icon"><i class="fa-solid fa-piggy-bank"></i></div>
+                        <h3>Abono Inteligente a Capital</h3>
+                        <p>Con nuestro plan, el 20% de tu cuota mensual se consolida y, tras un año, se abona directamente al capital, ¡reduciendo el tiempo y costo de tu crédito!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="alliances" class="alliances">
+            <div class="container">
+                <h2 class="section-title">Alianzas para tu Vivienda VIS</h2>
+                <p style="text-align: center; max-width: 700px; margin: -40px auto 40px auto;">Gracias a nuestros convenios con los principales bancos del país, te ofrecemos tasas de interés actualizadas y competitivas para tu Vivienda de Interés Social.</p>
+                <div class="services-grid">
+                    <div class="alliance-card">
+                        <h3>BBVA</h3>
+                        <p class="rate">desde 10.0% E.A.</p>
+                        <p>Una de las tasas más competitivas para que inicies tu proyecto de vivienda.</p>
+                    </div>
+                    <div class="alliance-card">
+                        <h3>Banco de Bogotá</h3>
+                        <p class="rate">desde 11.75% E.A.</p>
+                        <p>Excelentes plazos y flexibilidad en sus planes de financiación para VIS.</p>
+                    </div>
+                    <div class="alliance-card">
+                        <h3>Banco Agrario</h3>
+                        <p class="rate">13.55% E.A.</p>
+                        <p>Opciones robustas con gran respaldo y una amplia cobertura nacional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booklet">
+            <div class="container">
+                <h2 class="section-title">Tu Guía Financiera Personal</h2>
+                <p style="text-align: center; max-width: 700px; margin: -40px auto 40px auto;">Al iniciar tu proceso con nosotros, recibirás una cartilla financiera digital. Esta guía interactiva te ayudará a entender mejor tu crédito, planificar tus finanzas y aprovechar al máximo los beneficios de tu inversión.</p>
+                
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <a href="#" class="btn-cta" download="Cartilla-Financiera-SAMNA.pdf">
+                        <i class="fa-solid fa-download"></i> Descargar Guía (PDF)
+                    </a>
+                </div>
+
+                <div class="canva-embed-container">
+                    <iframe loading="lazy"
+                      src="https://www.canva.com/design/DAGukxTPJA0/Y7WK3dQa7F5qM_k9otFf-w/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-us">
+            <div class="container">
+                <div class="about-us-content">
+                    <h2 class="section-title">Maximizamos tu Inversión</h2>
+                    <p>En <strong>SAMNA</strong>, nuestra misión es simplificar el acceso a la vivienda. No solo te asesoramos, sino que te acompañamos en cada paso, optimizando tu crédito para que pagues menos y en menor tiempo.</p>
+                    <p>Somos un equipo de expertos financieros apasionados por ayudar a las personas a tomar las mejores decisiones. Tu tranquilidad y la realización de tus metas son nuestro principal objetivo.</p>
+                </div>
+                <div class="about-us-image">
+                    <img src="https://images.pexels.com/photos/8867432/pexels-photo-8867432.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Asesor financiero explicando un plan a una pareja">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="main-footer">
+        <div class="container">
+            <h3>¿Listo para Empezar?</h3>
+            <p>Ponte en contacto con nuestro equipo de asesores expertos. Nos encargaremos de toda la gestión para que obtengas tu crédito sin complicaciones.</p>
+            <p><strong>Email:</strong> contacto@samna.com | <strong>Teléfono:</strong> +12 345 67890</p>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p class="copyright">&copy; 2024 SAMNA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
